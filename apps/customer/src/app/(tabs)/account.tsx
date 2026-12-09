@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Button, Card, Divider, Icon, Row, Screen, Txt, API_URL, useAuth } from '@uxr/mobile-ui';
+import { AppearancePicker, Button, Card, Divider, Icon, Row, Screen, Txt, API_URL, useAuth } from '@uxr/mobile-ui';
 import { LocationSheet } from '@/components/LocationSheet';
 import { useLocation } from '@/lib/location';
 
@@ -39,6 +39,11 @@ export default function Account() {
           </Txt>
         </Row>
       </Card>
+
+      <Txt variant="h3" style={{ marginTop: 24, marginBottom: 8 }}>
+        Appearance
+      </Txt>
+      <AppearancePicker />
 
       <Button title="Sign out" variant="outline" style={{ marginTop: 24 }} onPress={signOut} />
       <Txt variant="micro" color="inkFaint" center style={{ marginTop: 24 }}>

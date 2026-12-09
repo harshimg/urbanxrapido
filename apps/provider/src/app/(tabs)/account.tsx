@@ -1,5 +1,5 @@
 import { Switch, View } from 'react-native';
-import { API_URL, Button, Card, Chip, Divider, Icon, Row, Screen, Txt, useAuth, useTheme } from '@uxr/mobile-ui';
+import { API_URL, AppearancePicker, Button, Card, Chip, Divider, Icon, Row, Screen, Txt, useAuth, useTheme } from '@uxr/mobile-ui';
 import { useProviderLocation } from '@/lib/location';
 import { useProfile } from '@/lib/profile';
 
@@ -59,6 +59,11 @@ export default function Account() {
           <Switch value={demo} onValueChange={setDemo} trackColor={{ true: c.spark, false: c.line }} thumbColor="#FFFFFF" />
         </Row>
       </Card>
+
+      <Txt variant="h3" style={{ marginTop: 24, marginBottom: 8 }}>
+        Appearance
+      </Txt>
+      <AppearancePicker />
 
       <Button title="Sign out" variant="outline" style={{ marginTop: 24 }} onPress={signOut} />
       <Txt variant="micro" color="inkFaint" center style={{ marginTop: 24 }}>

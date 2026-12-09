@@ -61,7 +61,7 @@ export default function Jobs() {
           renderItem={({ item: j }) => (
             <Card onPress={() => router.push(`/job/${j.id}`)}>
               <Row gap={12} style={{ alignItems: 'flex-start' }}>
-                <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.paper, alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
                   <Icon name={j.category.icon as IconName} size={22} />
                 </View>
                 <View style={{ flex: 1, gap: 4 }}>

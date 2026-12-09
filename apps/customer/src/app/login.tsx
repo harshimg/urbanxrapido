@@ -6,6 +6,7 @@ import {
   Icon,
   Input,
   OtpInput,
+  Row,
   Screen,
   Txt,
   useTheme,
@@ -13,7 +14,16 @@ import {
   errorMessage,
   useAuth,
 } from '@uxr/mobile-ui';
+import { radius } from '@uxr/shared/theme';
+import type { IconName } from '@uxr/mobile-ui';
 import type { User } from '@/lib/types';
+
+const SHOWCASE: { icon: IconName; label: string }[] = [
+  { icon: 'flash-outline', label: 'Electrician' },
+  { icon: 'water-outline', label: 'Plumber' },
+  { icon: 'snow-outline', label: 'AC repair' },
+  { icon: 'sparkles-outline', label: 'Cleaning' },
+];
 
 type Step = 'phone' | 'code' | 'name';
 
@@ -72,16 +82,29 @@ export default function Login() {
   return (
     <Screen edges={['top', 'bottom']}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'space-between' }}>
-        <View style={{ gap: 24, paddingTop: 40 }}>
-          <View style={{ width: 56, height: 56, borderRadius: 16, backgroundColor: c.spark, alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="flash" size={28} color="onSpark" />
-          </View>
+        <View style={{ gap: 24, paddingTop: 24 }}>
+          <Row gap={10}>
+            <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: c.ink, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="flash" size={18} color="onInk" />
+            </View>
+            <Txt variant="h3">UrbanXRapid</Txt>
+          </Row>
 
           {step === 'phone' && (
             <>
               <View style={{ gap: 8 }}>
                 <Txt variant="display">Home services, in minutes.</Txt>
                 <Txt color="inkMuted">Verified pros near you. Fixed prices or a clear quote before any work starts.</Txt>
+              </View>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {SHOWCASE.map((s) => (
+                  <View key={s.label} style={{ flex: 1, alignItems: 'center', gap: 6, backgroundColor: c.surface, borderRadius: radius.md, paddingVertical: 14 }}>
+                    <Icon name={s.icon} size={22} />
+                    <Txt variant="caption" color="inkMuted">
+                      {s.label}
+                    </Txt>
+                  </View>
+                ))}
               </View>
               <Input
                 label="Mobile number"

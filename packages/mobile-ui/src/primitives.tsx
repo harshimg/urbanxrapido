@@ -65,7 +65,7 @@ export function Icon({ name, size = 20, color = 'ink' }: { name: IconName; size?
 
 // ---------- Button ----------
 
-type ButtonVariant = 'primary' | 'spark' | 'outline' | 'ghost' | 'danger';
+type ButtonVariant = 'primary' | 'spark' | 'outline' | 'accent' | 'ghost' | 'danger';
 
 export interface ButtonProps {
   title: string;
@@ -85,6 +85,7 @@ export function Button({ title, onPress, variant = 'primary', size = 'lg', icon,
     primary: { bg: c.ink, fg: 'onInk' },
     spark: { bg: c.spark, fg: 'onSpark' },
     outline: { bg: 'transparent', fg: 'ink', border: c.line },
+    accent: { bg: c.paper, fg: 'spark', border: c.line },
     ghost: { bg: 'transparent', fg: 'ink' },
     danger: { bg: 'transparent', fg: 'danger', border: c.danger },
   };
@@ -197,8 +198,11 @@ export function Row({ children, gap = 8, style }: { children: ReactNode; gap?: n
 
 export function Card({ children, style, onPress, raised }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; raised?: boolean }) {
   const { c, scheme } = useTheme();
+  // White card with a hairline border (marketplace look); `raised` adds a soft shadow on top.
   const base: ViewStyle = {
-    backgroundColor: raised ? c.surfaceRaised : c.surface,
+    backgroundColor: c.surfaceRaised,
+    borderWidth: 1,
+    borderColor: c.line,
     borderRadius: radius.lg,
     padding: 16,
     ...(raised ? shadow('e1', scheme) : null),
@@ -277,12 +281,12 @@ export function Pill({ label, selected, onPress, icon }: { label: string; select
         height: 38,
         borderRadius: radius.pill,
         borderWidth: 1,
-        borderColor: selected ? c.ink : c.line,
-        backgroundColor: selected ? c.ink : 'transparent',
+        borderColor: selected ? c.spark : c.line,
+        backgroundColor: selected ? c.sparkSoft : 'transparent',
       }}
     >
-      {icon && <Icon name={icon} size={14} color={selected ? 'onInk' : 'ink'} />}
-      <Txt variant="caption" color={selected ? 'onInk' : 'ink'}>
+      {icon && <Icon name={icon} size={14} color={selected ? 'spark' : 'ink'} />}
+      <Txt variant="caption" color={selected ? 'spark' : 'ink'}>
         {label}
       </Txt>
     </Pressable>

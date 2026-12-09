@@ -2,13 +2,20 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import type { BookingMode } from '@uxr/shared/types';
-import { Card, ErrorBanner, Icon, Loading, Row, Screen, StatusChip, Txt, useTheme, useAuth, useApi } from '@uxr/mobile-ui';
+import { radius } from '@uxr/shared/theme';
+import { Card, ErrorBanner, Icon, Loading, Row, Screen, StatusChip, Txt, useTheme, useAuth, useApi, type IconName } from '@uxr/mobile-ui';
 import { CategoryTile, ModeSwitch } from '@/components/catalog';
 import { LocationSheet } from '@/components/LocationSheet';
 import { useLocation } from '@/lib/location';
 import type { CategoryDto, JobView } from '@/lib/types';
 
 const ACTIVE = ['searching', 'no_provider', 'assigned', 'en_route', 'arrived', 'in_progress', 'quote_pending'];
+
+const PROMISES: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'shield-checkmark-outline', title: 'ID-verified pros', body: 'Every professional is checked before their first job.' },
+  { icon: 'pricetag-outline', title: 'Clear pricing', body: 'Fixed prices, or a quote you approve before work starts.' },
+  { icon: 'key-outline', title: 'You stay in control', body: 'Work begins only when you share your start code.' },
+];
 
 export default function Home() {
   const router = useRouter();
@@ -20,54 +27,53 @@ export default function Home() {
   const categories = useApi<CategoryDto[]>('/catalog/categories');
   const jobs = useApi<JobView[]>('/jobs');
   const active = jobs.data?.find((j) => ACTIVE.includes(j.status));
+  const initial = (user?.name?.trim()[0] ?? 'U').toUpperCase();
 
   return (
     <Screen scroll>
-      <Pressable onPress={() => setSheet(true)} accessibilityRole="button" style={{ paddingTop: 8, paddingBottom: 16 }}>
-        <Row gap={6}>
-          <Icon name="location" size={18} color={place?.source === 'demo' ? 'spark' : 'ink'} />
-          <Txt variant="bodyStrong" numberOfLines={1} style={{ flexShrink: 1 }}>
-            {locating ? 'Finding you…' : place?.area ?? 'Set your location'}
+      {/* Top bar: location + profile */}
+      <Row style={{ paddingTop: 12, paddingBottom: 20, justifyContent: 'space-between' }} gap={12}>
+        <Pressable onPress={() => setSheet(true)} accessibilityRole="button" style={{ flex: 1 }}>
+          <Row gap={4}>
+            <Txt variant="h3" numberOfLines={1} style={{ flexShrink: 1 }}>
+              {locating ? 'Finding you…' : place?.area ?? 'Set your location'}
+            </Txt>
+            <Icon name="chevron-down" size={16} />
+          </Row>
+          <Txt variant="caption" color="inkMuted" numberOfLines={1}>
+            {place?.address ?? 'Tap to choose where you need the service'}
           </Txt>
-          <Icon name="chevron-down" size={16} />
-        </Row>
-        {place?.address ? (
-          <Txt variant="caption" color="inkMuted" numberOfLines={1} style={{ marginLeft: 24 }}>
-            {place.address}
-          </Txt>
-        ) : null}
-      </Pressable>
+        </Pressable>
+        <Pressable
+          onPress={() => router.push('/account')}
+          accessibilityRole="button"
+          accessibilityLabel="Account"
+          style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Txt variant="bodyStrong">{initial}</Txt>
+        </Pressable>
+      </Row>
 
-      <Txt variant="h1" style={{ marginBottom: 16 }}>
-        Hi {user?.name?.split(' ')[0] ?? 'there'}, what needs fixing?
+      <Txt variant="h1" style={{ marginBottom: 4 }}>
+        Home services at your doorstep
+      </Txt>
+      <Txt color="inkMuted" style={{ marginBottom: 20 }}>
+        Hi {user?.name?.split(' ')[0] ?? 'there'}, book a trusted pro in a few taps.
       </Txt>
 
       <ModeSwitch value={mode} onChange={setMode} />
-
-      <View
-        style={{
-          marginTop: 12,
-          borderRadius: 16,
-          padding: 16,
-          backgroundColor: mode === 'instant' ? c.sparkSoft : c.surface,
-          flexDirection: 'row',
-          gap: 12,
-          alignItems: 'center',
-        }}
-      >
-        <Icon name={mode === 'instant' ? 'flash' : 'calendar'} size={24} color={mode === 'instant' ? 'spark' : 'ink'} />
-        <View style={{ flex: 1 }}>
-          <Txt variant="bodyStrong">{mode === 'instant' ? 'A verified pro, right now' : 'Book for later'}</Txt>
-          <Txt variant="caption" color="inkMuted">
-            {mode === 'instant'
-              ? 'We alert pros nearby; the first to accept heads to you.'
-              : 'Pick a day and time slot that suits you.'}
-          </Txt>
-        </View>
-      </View>
+      <Txt variant="caption" color="inkMuted" style={{ marginTop: 8, marginLeft: 4 }}>
+        {mode === 'instant'
+          ? 'We alert verified pros nearby — the first to accept heads to you.'
+          : 'Pick a day and time slot that suits you.'}
+      </Txt>
 
       {active && (
-        <Card raised onPress={() => router.push(`/job/${active.id}`)} style={{ marginTop: 16 }}>
+        <Card
+          raised
+          onPress={() => router.push(`/job/${active.id}`)}
+          style={{ marginTop: 20 }}
+        >
           <Row style={{ justifyContent: 'space-between' }}>
             <View style={{ flex: 1, gap: 6 }}>
               <StatusChip status={active.status} />
@@ -83,26 +89,42 @@ export default function Home() {
         </Card>
       )}
 
-      <Txt variant="h2" style={{ marginTop: 24, marginBottom: 8 }}>
-        Services
-      </Txt>
-      <ErrorBanner message={categories.error} />
-      {categories.loading && !categories.data ? (
-        <Loading />
-      ) : (
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -4 }}>
-          {categories.data?.map((cat) => (
-            <CategoryTile key={cat.id} category={cat} onPress={() => router.push(`/category/${cat.slug}?mode=${mode}`)} />
-          ))}
-        </View>
-      )}
-
-      <Row gap={8} style={{ marginTop: 24 }}>
-        <Icon name="shield-checkmark" size={18} color="success" />
-        <Txt variant="caption" color="inkMuted" style={{ flex: 1 }}>
-          Every pro is ID-verified. Work starts only when you share your code.
+      {/* Category grid in a bordered panel */}
+      <View style={{ marginTop: 24, borderWidth: 1, borderColor: c.line, borderRadius: radius.lg, padding: 10 }}>
+        <Txt variant="h3" style={{ paddingHorizontal: 6, paddingTop: 4, paddingBottom: 8 }}>
+          What are you looking for?
         </Txt>
-      </Row>
+        <ErrorBanner message={categories.error} />
+        {categories.loading && !categories.data ? (
+          <Loading />
+        ) : (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+            {categories.data?.map((cat) => (
+              <CategoryTile key={cat.id} category={cat} onPress={() => router.push(`/category/${cat.slug}?mode=${mode}`)} />
+            ))}
+          </View>
+        )}
+      </View>
+
+      {/* Why book with us */}
+      <Txt variant="h2" style={{ marginTop: 32, marginBottom: 12 }}>
+        Why book with UrbanXRapid
+      </Txt>
+      <View style={{ gap: 16 }}>
+        {PROMISES.map((p) => (
+          <Row key={p.title} gap={14} style={{ alignItems: 'flex-start' }}>
+            <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.sparkSoft, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name={p.icon} size={20} color="spark" />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Txt variant="bodyStrong">{p.title}</Txt>
+              <Txt variant="caption" color="inkMuted">
+                {p.body}
+              </Txt>
+            </View>
+          </Row>
+        ))}
+      </View>
 
       <LocationSheet visible={sheet} onClose={() => setSheet(false)} />
     </Screen>

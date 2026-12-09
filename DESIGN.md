@@ -18,19 +18,19 @@ Keywords: clean, trustworthy, fast, high-contrast, friendly.
 
 ## 2. Colour
 
-Monochrome base (ink on paper). One accent, **Spark**, means *instant / live / act now* and nothing else.
+Clean white marketplace: monochrome base (ink on paper), black primary buttons, and one calm indigo accent, **Spark**, that means *instant / live / act now*. **Light is the default everywhere.** Users can pick Light / Dark / System under Account → Appearance (mobile, saved on the device as `uxr.theme`) or the sidebar toggle (admin, saved in localStorage). The OS dark mode never switches the app on its own.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `ink` | `#111214` | `#F4F4F2` | Primary text, primary buttons |
-| `inkMuted` | `#5B5E66` | `#A3A6AD` | Secondary text |
-| `inkFaint` | `#9A9DA4` | `#6B6E75` | Placeholders, disabled |
+| `ink` | `#0F0F10` | `#F4F4F2` | Primary text, primary buttons |
+| `inkMuted` | `#545661` | `#A3A6AD` | Secondary text |
+| `inkFaint` | `#9A9CA5` | `#6B6E75` | Placeholders, disabled |
 | `paper` | `#FFFFFF` | `#0E0F11` | Screen background |
-| `surface` | `#F5F5F2` | `#17181B` | Cards on paper, grouped lists |
+| `surface` | `#F5F6F8` | `#17181B` | Cards on paper, grouped lists |
 | `surfaceRaised` | `#FFFFFF` | `#1F2024` | Sheets, modals |
-| `line` | `#E6E6E1` | `#2A2B30` | Dividers, input borders |
-| `spark` | `#FF5A1F` | `#FF6B35` | Instant mode, live states, countdowns |
-| `sparkSoft` | `#FFEDE5` | `#3A1E12` | Spark backgrounds (chips, banners) |
+| `line` | `#E8E9ED` | `#2A2B30` | Dividers, input borders |
+| `spark` | `#4F46E5` | `#7C83F5` | Instant mode, live states, countdowns |
+| `sparkSoft` | `#EEEFFE` | `#1E1F3D` | Spark backgrounds (chips, banners) |
 | `success` | `#12A150` | `#3DD68C` | Completed, accepted, online |
 | `warning` | `#D97706` | `#F5A524` | Pending quote, expiring |
 | `danger` | `#DC3545` | `#F2555A` | Cancel, reject, errors |
@@ -69,6 +69,9 @@ Numbers use tabular figures (prices, timers, OTPs).
 ## 5. Components
 
 ### Shared
+- **Card** — white (`surfaceRaised`) with a 1px `line` border, radius 16; `raised` adds `e1`. No grey-filled cards.
+- **Pill** (slots, filters) — outline; selected = `sparkSoft` fill + `spark` border and text.
+- **AppearancePicker** — Light / Dark / System segmented control on Account screens.
 - **Button** — height 52 (primary) / 44 (secondary), pill radius, full width in thumb zone. Variants: `primary` (ink fill), `spark` (instant actions only), `outline`, `ghost`, `danger`.
 - **Chip / Badge** — pill, `micro` text. Status chips: `Searching` (spark), `Assigned` (info), `On the way` (info), `In progress` (warning), `Completed` (success), `Cancelled` (danger).
 - **Input** — height 52, radius 12, 1px `line` border, focus border `ink`. OTP input: 4 boxes, 56×56, `display`-weight digits.
@@ -79,8 +82,8 @@ Numbers use tabular figures (prices, timers, OTPs).
   - Boosted (customer raised offer): `₹499 + ₹50 boost` with spark boost amount
 
 ### Customer app (UC-style browse, Rapido-style instant)
-- **ModeSwitch** — segmented pill at top of home: `⚡ Instant` (spark when active) / `Schedule`.
-- **CategoryTile** — 4-column grid, 72×72 icon on `surface`, radius 12, `caption` label under it.
+- **ModeSwitch** — segmented control on `surface`; the active segment is white with `e1` shadow and ink text, the ⚡ icon in spark.
+- **CategoryTile** — 3-column grid inside a bordered "What are you looking for?" panel; icon on a `surface` square (radius 12), `caption` label under it.
 - **ServiceCard** — title (`h3`), rating + duration (`caption`), PriceTag, `Add` outline button on the right. Optional "Fixed price" / "Visit + quote" badge.
 - **SearchRadar** — full-screen state after an Instant booking: map behind, pulsing spark rings, text "Finding a pro near you", wave indicator (`Wave 1 of 2 · 3 km`), cancel ghost button. After the final wave: Boost sheet ("Add ₹30 / ₹50 / ₹100 to get matched faster").
 - **ProCard** — assigned pro: photo, name, rating, jobs done, ETA, call (masked) + chat buttons, OTP displayed big.
