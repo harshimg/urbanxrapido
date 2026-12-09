@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "UrbanXRapid Pro",
+    "slug": "uxr-provider",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FF5A1F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "We share your location with the platform while you are online so nearby jobs can reach you, and with your customer while you travel to them."
+        }
+      ],
+      "react-native-maps"
+    ],
+    "scheme": "uxrprovider",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

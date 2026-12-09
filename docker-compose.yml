@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: uxr-db
+    environment:
+      POSTGRES_USER: uxr
+      POSTGRES_PASSWORD: uxr_dev_password
+      POSTGRES_DB: uxr
+    ports:
+      - "5433:5432"
+    volumes:
+      - uxr-db-data:/var/lib/postgresql/data
+volumes:
+  uxr-db-data:

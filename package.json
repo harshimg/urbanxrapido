@@ -1,0 +1,14 @@
+{
+  "name": "urbanxrapid",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "api": "npm run dev -w @uxr/api",
+    "admin": "npm run dev -w @uxr/admin",
+    "customer": "npm run start -w @uxr/customer",
+    "provider": "npm run start -w @uxr/provider",
+    "test": "npm test -w @uxr/api"
+  }
+}
